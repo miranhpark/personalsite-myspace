@@ -150,7 +150,7 @@ const Blurbs: React.FC = () => {
                 </div>
                 <img src={blueStar} />
                 <img src={blueHeart} style={{ width: "15px", marginTop: "-10px" }} />
-                <a href="https://seenaburns.com/">私の王</a>
+                <a href="">私の王</a>
                 <img src={blueHeart} style={{ width: "15px", marginTop: "-10px" }} />
                 <img src={blueStar} />
             </div>
