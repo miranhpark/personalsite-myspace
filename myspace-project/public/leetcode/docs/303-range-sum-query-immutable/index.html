@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="[Easy] &ldquo;Given an integer array nums, find the sum of the elements between indices i and j (i ≤ j), inclusive.&quot;
+ Link to Leetcode
+Note: old solution, should review (TODO:)
+Python3:
+# Your NumArray object will be instantiated and called as such: # obj = NumArray(nums) # param_1 = obj.sumRange(i,j) class NumArray: def __init__(self, nums: List[int]): self.nums = nums def sumRange(self, i: int, j: int) -&gt; int: return sum(self.nums[i:j &#43; 1]) "><meta property="og:title" content="303. Range Sum Query - Immutable" />
+<meta property="og:description" content="[Easy] &ldquo;Given an integer array nums, find the sum of the elements between indices i and j (i ≤ j), inclusive.&quot;
+ Link to Leetcode
+Note: old solution, should review (TODO:)
+Python3:
+# Your NumArray object will be instantiated and called as such: # obj = NumArray(nums) # param_1 = obj.sumRange(i,j) class NumArray: def __init__(self, nums: List[int]): self.nums = nums def sumRange(self, i: int, j: int) -&gt; int: return sum(self.nums[i:j &#43; 1]) " />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="http://miranpark.com/leetcode/docs/303-range-sum-query-immutable/" />
+
+<title>303. Range Sum Query - Immutable | Interview Practice</title>
+<link rel="icon" href="/leetcode/favicon.png" type="image/x-icon">
+<link rel="stylesheet" href="/leetcode/book.min.284c8fc21ced13c579d9027a9d14893c56b243c6045001180391cebb4cc36ab8.css" integrity="sha256-KEyPwhztE8V52QJ6nRSJPFayQ8YEUAEYA5HOu0zDarg=">
+<script defer src="/leetcode/en.search.min.a251b7cd355adfd5c3dc4c469bf35521cf0c2b4a1b81366d33350994e8a9e6c1.js" integrity="sha256-olG3zTVa39XD3ExGm/NVIc8MK0obgTZtMzUJlOip5sE="></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+
+  
+</head>
+
+<body>
+  <input type="checkbox" class="hidden" id="menu-control" />
+  <main class="container flex">
+    <aside class="book-menu">
+      
+  <nav>
+<h2 class="book-brand">
+  <a href="/leetcode"><span>Interview Practice</span>
+  </a>
+</h2>
+
+
+<div class="book-search">
+  <input type="text" id="book-search-input" placeholder="Search" aria-label="Search" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+  
+  
+  
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/1-two-sum/" class="">1. Two Sum</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/5-longest-palindromic-substring/" class="">5. Longest Palindromic Substring</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/7-reverse-integer/" class="">7. Reverse Integer</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/20-valid-parentheses/" class="">20. Valid Parentheses</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/21-merge-two-sorted-lists/" class="">21. Merge Two Sorted Lists</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/24-swap-nodes-in-pairs/" class="">24. Swap Nodes in Pairs</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/34-find-first-and-last-position-of-element-in-sorted-array/" class="">34. Find First and Last Position of Element in Sorted Array</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/78-subsets/" class="">78. Subsets</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/80-subsets-ii/" class="">90. Subsets II</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/102-binary-tree-level-order-traversal/" class="">102. Binary Tree Level Order Traversal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/104-maximum-depth-of-binary-tree/" class="">104. Maximum Depth of Binary Tree</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/111-minimum-depth-of-binary-tree/" class="">111. Minimum Depth of Binary Tree</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/121-best-time-to-buy-and-sell-stock/" class="">121. Best Time to Buy and Sell Stock</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/125-valid-palindrome/" class="">125. Valid Palindrome</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/136-single-number/" class="">136. Single Number</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/169-majority-element/" class="">169. Majority Element</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/200-number-of-islands/" class="">200. Number of Islands</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/206-reverse-linked-list/" class="">7. Reverse Integer</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/226-invert-binary-tree/" class="">226. Invert Binary Tree</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/238-product-of-array-except-self/" class="">238. Product of Array Except Self</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/242-valid-anagram/" class="">242. Valid Anagram</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/257-binary-tree-paths/" class="">257. Binary Tree Paths</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/283-move-zeroes/" class="">283. Move Zeroes</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/303-range-sum-query-immutable/" class="active">303. Range Sum Query - Immutable</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/349-intersection-of-two-arrays/" class="">349. Intersection of Two Arrays</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/704-binary-search/" class="">704. Binary Search</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/735-asteroid-collision/" class="">735. Asteroid Collision</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/docs/python3-local-setup/" class="">Python3 Local Setup</a>
+  
+
+        </li>
+      
+    
+  </ul>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var menu=document.querySelector("aside.book-menu nav");addEventListener("beforeunload",function(event){localStorage.setItem("menu.scrollTop",menu.scrollTop);});menu.scrollTop=localStorage.getItem("menu.scrollTop");})();</script>
+
+
+ 
+    </aside>
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/leetcode/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <strong>303. Range Sum Query - Immutable</strong>
+
+  <label for="toc-control">
+    <img src="/leetcode/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+  </label>
+</div>
+
+  
+    <input type="checkbox" class="hidden" id="toc-control" />
+    <aside class="hidden clearfix">
+      
+  <nav id="TableOfContents"></nav>
+
+
+    </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown"><p>[Easy]  <em>&ldquo;Given an integer array nums, find the sum of the elements between indices i and j (i ≤ j), inclusive.&quot;</em></p>
+<p>
+  <a href="https://leetcode.com/problems/range-sum-query-immutable/">Link to Leetcode</a></p>
+<p>Note: old solution, should review (<code>TODO:</code>)</p>
+<p>Python3:</p>
+<pre><code># Your NumArray object will be instantiated and called as such:
+# obj = NumArray(nums)
+# param_1 = obj.sumRange(i,j)
+
+class NumArray:
+    def __init__(self, nums: List[int]):
+        self.nums = nums        
+
+    def sumRange(self, i: int, j: int) -&gt; int:
+        return sum(self.nums[i:j + 1])
+</code></pre></article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex justify-between">
+
+
+
+
+
+</div>
+
+ 
+        
+      </footer>
+
+      
+  
+ 
+
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+    <aside class="book-toc">
+      
+  <nav id="TableOfContents"></nav>
+
+ 
+    </aside>
+    
+  </main>
+
+  
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

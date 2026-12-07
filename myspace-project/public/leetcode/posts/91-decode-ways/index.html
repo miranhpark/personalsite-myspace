@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="[Medium] &ldquo;A message containing letters from A-Z is being encoded to integers 1-26.&quot;
+ Link to Leetcode
+Python3: class Solution: def numDecodings(self, s: str) -&gt; int: # says non-empty but good to check :) if not s: return 0 res = [0] * (len(s) &#43; 1) res[0] = 1 res[1] = 0 if s[0] == &#34;0&#34; else 1 for i in range(2, len(s) &#43; 1): # decode one if int(s[i-1:i]) &gt; 0: res[i] &#43;= res[i - 1] # decode two if 10 &lt;= int(s[i-2:i]) &lt;= 26: res[i] &#43;= res[i - 2] return res[-1] "><meta property="og:title" content="91. Decode Ways" />
+<meta property="og:description" content="[Medium] &ldquo;A message containing letters from A-Z is being encoded to integers 1-26.&quot;
+ Link to Leetcode
+Python3: class Solution: def numDecodings(self, s: str) -&gt; int: # says non-empty but good to check :) if not s: return 0 res = [0] * (len(s) &#43; 1) res[0] = 1 res[1] = 0 if s[0] == &#34;0&#34; else 1 for i in range(2, len(s) &#43; 1): # decode one if int(s[i-1:i]) &gt; 0: res[i] &#43;= res[i - 1] # decode two if 10 &lt;= int(s[i-2:i]) &lt;= 26: res[i] &#43;= res[i - 2] return res[-1] " />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="http://miranpark.com/leetcode/posts/91-decode-ways/" />
+
+<title>91. Decode Ways | Interview Practice</title>
+<link rel="icon" href="/leetcode/favicon.png" type="image/x-icon">
+<link rel="stylesheet" href="/leetcode/book.min.284c8fc21ced13c579d9027a9d14893c56b243c6045001180391cebb4cc36ab8.css" integrity="sha256-KEyPwhztE8V52QJ6nRSJPFayQ8YEUAEYA5HOu0zDarg=">
+<script defer src="/leetcode/en.search.min.db61c2f8a208765e66441f84d82089069f1befbcbff8dcd15c4fbfb023a397ab.js" integrity="sha256-22HC&#43;KIIdl5mRB&#43;E2CCJBp8b77y/&#43;NzRXE&#43;/sCOjl6s="></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+
+<body>
+  <input type="checkbox" class="hidden" id="menu-control" />
+  <main class="container flex">
+    <aside class="book-menu">
+      
+  <nav>
+<h2 class="book-brand">
+  <a href="/leetcode"><span>Interview Practice</span>
+  </a>
+</h2>
+
+
+<div class="book-search">
+  <input type="text" id="book-search-input" placeholder="Search" aria-label="Search" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+  
+  
+  
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/1-two-sum/" class="">1. Two Sum</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/5-longest-palindromic-substring/" class="">5. Longest Palindromic Substring</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/7-reverse-integer/" class="">7. Reverse Integer</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/19-remove-nth-node/" class="">19. Merge Intervals</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/20-valid-parentheses/" class="">20. Valid Parentheses</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/21-merge-two-sorted-lists/" class="">21. Merge Two Sorted Lists</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/24-swap-nodes-in-pairs/" class="">24. Swap Nodes in Pairs</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/34-find-first-and-last-position-of-element-in-sorted-array/" class="">34. Find First and Last Position of Element in Sorted Array</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/56-merge-intervals/" class="">56. Merge Intervals</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/62-unique-paths/" class="">62. Unique Paths</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/70-climbing-stairs/" class="">70. Climbing Stairs</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/78-subsets/" class="">78. Subsets</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/54-spiral-matrix/" class="">80. Spiral Matrix</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/80-subsets-ii/" class="">80. Subsets II</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/91-decode-ways/" class="active">91. Decode Ways</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/101-symmetric-tree/" class="">101. Symmetric Tree</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/102-binary-tree-level-order-traversal/" class="">102. Binary Tree Level Order Traversal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/104-maximum-depth-of-binary-tree/" class="">104. Maximum Depth of Binary Tree</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/105-construct-binary-tree-from-preorder-and-inorder-traversal/" class="">105. Construct Binary Tree from Preorder and Inorder Traversal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/106-construct-binary-tree-from-inorder-and-postorder-traversal/" class="">106. Construct Binary Tree From Inorder and Postorder Traversal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/111-minimum-depth-of-binary-tree/" class="">111. Minimum Depth of Binary Tree</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/118-pascals-triangle/" class="">118. Pascal&#39;s Triangle</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/119-pascals-triangle-ii/" class="">119. Pascal&#39;s Triangle II</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/121-best-time-to-buy-and-sell-stock/" class="">121. Best Time to Buy and Sell Stock</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/125-valid-palindrome/" class="">125. Valid Palindrome</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/136-single-number/" class="">136. Single Number</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/141-linked-list-cycle/" class="">141. Linked List Cycle</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/155-min-stack/" class="">155. Min Stack</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/160-intersection-of-two-linked-lists/" class="">160. Intersection of Two Linked Lists</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/169-majority-element/" class="">169. Majority Element</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/198-house-robber/" class="">198. House Robber</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/200-number-of-islands/" class="">200. Number of Islands</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/203-remove-linked-list-elements/" class="">203. Remove Linked List Elements</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/206-reverse-linked-list/" class="">206. Reverse Linked List</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/226-invert-binary-tree/" class="">226. Invert Binary Tree</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/232-implement-queue-using-stacks/" class="">232. Implement queue using stacks</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/234-palindrome-linked-list/" class="">234. Palindrome Linked List</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/238-product-of-array-except-self/" class="">238. Product of Array Except Self</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/242-valid-anagram/" class="">242. Valid Anagram</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/257-binary-tree-paths/" class="">257. Binary Tree Paths</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/279-perfect-squares/" class="">279. Perfect Squares</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/283-move-zeroes/" class="">283. Move Zeroes</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/300-longest-increasing-subsequence/" class="">300. Longest Increasing Subsequence</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/303-range-sum-query-immutable/" class="">303. Range Sum Query - Immutable</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/322-coin-change/" class="">322. Coin Change</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/349-intersection-of-two-arrays/" class="">349. Intersection of Two Arrays</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/435-non-overlapping-intervals/" class="">435. Non-overlapping Intervals</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/448-find-all-numbers-disappeared-in-an-array/" class="">448. Find All Numbers Disappeared in an Array</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/509-fibonacci-number/" class="">509. Fibonacci Number</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/572-subtree-of-another-tree/" class="">572. Subtree of Another Tree</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/670-maximum-swap/" class="">670. Maximum Swap</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/700-search-in-a-binary-search-tree/" class="">700. Search in a Binary Search Tree</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/704-binary-search/" class="">704. Binary Search</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/735-asteroid-collision/" class="">735. Asteroid Collision</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/953-verifying-an-alien-dictionary/" class="">953. Verifying an Alien Dictionary</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/ddia-ch-1/" class="">DDIA: Chapter 1</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/ddia-ch-2/" class="">DDIA: Chapter 2</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/ddia-ch-3/" class="">DDIA: Chapter 3</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/ddia-ch-4/" class="">DDIA: Chapter 4</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/ddia-ch-5/" class="">DDIA: Chapter 5</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/ddia-ch-6/" class="">DDIA: Chapter 6</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/python3-local-setup/" class="">Python3 Local Setup</a>
+  
+
+        </li>
+      
+    
+  </ul>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var menu=document.querySelector("aside.book-menu nav");addEventListener("beforeunload",function(event){localStorage.setItem("menu.scrollTop",menu.scrollTop);});menu.scrollTop=localStorage.getItem("menu.scrollTop");})();</script>
+
+
+ 
+    </aside>
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/leetcode/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <strong>91. Decode Ways</strong>
+
+  <label for="toc-control">
+    <img src="/leetcode/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+  </label>
+</div>
+
+  
+    <input type="checkbox" class="hidden" id="toc-control" />
+    <aside class="hidden clearfix">
+      
+<nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#python3">Python3:</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+    </aside>
+  
+ 
+      </header>
+
+      
+      
+<article class="markdown">
+  <h1>
+    
+    91. Decode Ways
+  </h1>
+  
+
+
+  
+
+  
+
+
+  <p><p>[Medium]  <em>&ldquo;A message containing letters from A-Z is being encoded to integers 1-26.&quot;</em></p>
+<p>
+  <a href="https://leetcode.com/problems/decode-ways/">Link to Leetcode</a></p>
+<h3 id="python3">Python3:</h3>
+<div class="highlight"><pre style="background-color:#f0f0f0;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-py3" data-lang="py3"><span style="color:#007020;font-weight:bold">class</span> <span style="color:#0e84b5;font-weight:bold">Solution</span>:
+    <span style="color:#007020;font-weight:bold">def</span> <span style="color:#06287e">numDecodings</span>(self, s: <span style="color:#007020">str</span>) <span style="color:#666">-&gt;</span> <span style="color:#007020">int</span>:
+        <span style="color:#60a0b0;font-style:italic"># says non-empty  but good to check :)</span>
+        <span style="color:#007020;font-weight:bold">if</span> <span style="color:#007020;font-weight:bold">not</span> s:
+            <span style="color:#007020;font-weight:bold">return</span> <span style="color:#40a070">0</span>
+
+        res <span style="color:#666">=</span> [<span style="color:#40a070">0</span>] <span style="color:#666">*</span> (<span style="color:#007020">len</span>(s) <span style="color:#666">+</span> <span style="color:#40a070">1</span>)
+
+        res[<span style="color:#40a070">0</span>] <span style="color:#666">=</span> <span style="color:#40a070">1</span> 
+        res[<span style="color:#40a070">1</span>] <span style="color:#666">=</span> <span style="color:#40a070">0</span> <span style="color:#007020;font-weight:bold">if</span> s[<span style="color:#40a070">0</span>] <span style="color:#666">==</span> <span style="color:#4070a0">&#34;0&#34;</span> <span style="color:#007020;font-weight:bold">else</span> <span style="color:#40a070">1</span>
+
+        <span style="color:#007020;font-weight:bold">for</span> i <span style="color:#007020;font-weight:bold">in</span> <span style="color:#007020">range</span>(<span style="color:#40a070">2</span>, <span style="color:#007020">len</span>(s) <span style="color:#666">+</span> <span style="color:#40a070">1</span>): 
+            <span style="color:#60a0b0;font-style:italic"># decode one</span>
+            <span style="color:#007020;font-weight:bold">if</span> <span style="color:#007020">int</span>(s[i<span style="color:#666">-</span><span style="color:#40a070">1</span>:i]) <span style="color:#666">&gt;</span> <span style="color:#40a070">0</span>:
+                res[i] <span style="color:#666">+=</span> res[i <span style="color:#666">-</span> <span style="color:#40a070">1</span>]
+
+            <span style="color:#60a0b0;font-style:italic"># decode two</span>
+            <span style="color:#007020;font-weight:bold">if</span> <span style="color:#40a070">10</span> <span style="color:#666">&lt;=</span> <span style="color:#007020">int</span>(s[i<span style="color:#666">-</span><span style="color:#40a070">2</span>:i]) <span style="color:#666">&lt;=</span> <span style="color:#40a070">26</span>:
+                res[i] <span style="color:#666">+=</span> res[i <span style="color:#666">-</span> <span style="color:#40a070">2</span>]
+
+        <span style="color:#007020;font-weight:bold">return</span> res[<span style="color:#666">-</span><span style="color:#40a070">1</span>]
+</code></pre></div></p>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex justify-between">
+
+
+
+
+
+</div>
+
+ 
+        
+      </footer>
+
+      
+  
+ 
+
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+    <aside class="book-toc">
+      
+<nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#python3">Python3:</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+ 
+    </aside>
+    
+  </main>
+
+  
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

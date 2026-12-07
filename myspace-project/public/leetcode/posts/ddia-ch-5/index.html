@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Part II Interlude Distributed Data  scalability: spread data volume and/or read/write load to more than a single machine fault tolerance/high availability: multiple machines provide redundancy latency: servers at various locations for geographically distributed access  Scaling to Higher Load  vertical scaling (scaling up): buy a more powerful machine shared-memory architecture: fast interconnect allows any CPU to access any part of memory/disk  cons: cost grows faster than linearly; limited fault tolerance   shared-disk architecture: independent CPUs/RAM but data is shared between machines via fast network  cons: contention and overhead of locking limit scalability   shared-nothing architecture (horizontal scaling, scaling out): each machine is an independent node , coordination between nodes is done using software/conventional network, no special hardware required  replication: a copy of the same data is on several nodes - provides redundancy, can increase performance partitioning (sharding): splitting data across nodes    Chapter 5 Replication  replication: keeping a copy of the same data on multiple machines  to keep data geographically close to increase availability in case of failure to scale out serving read-based requests    Leaders and Followers  replica: each node that stores a copy of the databse leader-based replication(active/passive, master-slave replication):  most common one replica is designated the leader (master,primary): clients must send write requests to the leader which writes locally other replicas are followers (read replicas, slaves, secondaries): data changes are sent from leader as part of a replication log (change stream) and u pdates built-in feature of many DBs (PostgreSQL, MySQL, MongoDB, etc."><meta property="og:title" content="DDIA: Chapter 5" />
+<meta property="og:description" content="Part II Interlude Distributed Data  scalability: spread data volume and/or read/write load to more than a single machine fault tolerance/high availability: multiple machines provide redundancy latency: servers at various locations for geographically distributed access  Scaling to Higher Load  vertical scaling (scaling up): buy a more powerful machine shared-memory architecture: fast interconnect allows any CPU to access any part of memory/disk  cons: cost grows faster than linearly; limited fault tolerance   shared-disk architecture: independent CPUs/RAM but data is shared between machines via fast network  cons: contention and overhead of locking limit scalability   shared-nothing architecture (horizontal scaling, scaling out): each machine is an independent node , coordination between nodes is done using software/conventional network, no special hardware required  replication: a copy of the same data is on several nodes - provides redundancy, can increase performance partitioning (sharding): splitting data across nodes    Chapter 5 Replication  replication: keeping a copy of the same data on multiple machines  to keep data geographically close to increase availability in case of failure to scale out serving read-based requests    Leaders and Followers  replica: each node that stores a copy of the databse leader-based replication(active/passive, master-slave replication):  most common one replica is designated the leader (master,primary): clients must send write requests to the leader which writes locally other replicas are followers (read replicas, slaves, secondaries): data changes are sent from leader as part of a replication log (change stream) and u pdates built-in feature of many DBs (PostgreSQL, MySQL, MongoDB, etc." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="http://miranpark.com/leetcode/posts/ddia-ch-5/" />
+
+<title>DDIA: Chapter 5 | Interview Practice</title>
+<link rel="icon" href="/leetcode/favicon.png" type="image/x-icon">
+<link rel="stylesheet" href="/leetcode/book.min.284c8fc21ced13c579d9027a9d14893c56b243c6045001180391cebb4cc36ab8.css" integrity="sha256-KEyPwhztE8V52QJ6nRSJPFayQ8YEUAEYA5HOu0zDarg=">
+<script defer src="/leetcode/en.search.min.db61c2f8a208765e66441f84d82089069f1befbcbff8dcd15c4fbfb023a397ab.js" integrity="sha256-22HC&#43;KIIdl5mRB&#43;E2CCJBp8b77y/&#43;NzRXE&#43;/sCOjl6s="></script>
+<!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+  
+</head>
+
+<body>
+  <input type="checkbox" class="hidden" id="menu-control" />
+  <main class="container flex">
+    <aside class="book-menu">
+      
+  <nav>
+<h2 class="book-brand">
+  <a href="/leetcode"><span>Interview Practice</span>
+  </a>
+</h2>
+
+
+<div class="book-search">
+  <input type="text" id="book-search-input" placeholder="Search" aria-label="Search" maxlength="64" data-hotkeys="s/" />
+  <div class="book-search-spinner spinner hidden"></div>
+  <ul id="book-search-results"></ul>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+  
+  
+  
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/1-two-sum/" class="">1. Two Sum</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/5-longest-palindromic-substring/" class="">5. Longest Palindromic Substring</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/7-reverse-integer/" class="">7. Reverse Integer</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/19-remove-nth-node/" class="">19. Merge Intervals</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/20-valid-parentheses/" class="">20. Valid Parentheses</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/21-merge-two-sorted-lists/" class="">21. Merge Two Sorted Lists</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/24-swap-nodes-in-pairs/" class="">24. Swap Nodes in Pairs</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/34-find-first-and-last-position-of-element-in-sorted-array/" class="">34. Find First and Last Position of Element in Sorted Array</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/56-merge-intervals/" class="">56. Merge Intervals</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/62-unique-paths/" class="">62. Unique Paths</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/70-climbing-stairs/" class="">70. Climbing Stairs</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/78-subsets/" class="">78. Subsets</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/54-spiral-matrix/" class="">80. Spiral Matrix</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/80-subsets-ii/" class="">80. Subsets II</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/91-decode-ways/" class="">91. Decode Ways</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/101-symmetric-tree/" class="">101. Symmetric Tree</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/102-binary-tree-level-order-traversal/" class="">102. Binary Tree Level Order Traversal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/104-maximum-depth-of-binary-tree/" class="">104. Maximum Depth of Binary Tree</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/105-construct-binary-tree-from-preorder-and-inorder-traversal/" class="">105. Construct Binary Tree from Preorder and Inorder Traversal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/106-construct-binary-tree-from-inorder-and-postorder-traversal/" class="">106. Construct Binary Tree From Inorder and Postorder Traversal</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/111-minimum-depth-of-binary-tree/" class="">111. Minimum Depth of Binary Tree</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/118-pascals-triangle/" class="">118. Pascal&#39;s Triangle</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/119-pascals-triangle-ii/" class="">119. Pascal&#39;s Triangle II</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/121-best-time-to-buy-and-sell-stock/" class="">121. Best Time to Buy and Sell Stock</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/125-valid-palindrome/" class="">125. Valid Palindrome</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/136-single-number/" class="">136. Single Number</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/141-linked-list-cycle/" class="">141. Linked List Cycle</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/155-min-stack/" class="">155. Min Stack</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/160-intersection-of-two-linked-lists/" class="">160. Intersection of Two Linked Lists</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/169-majority-element/" class="">169. Majority Element</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/198-house-robber/" class="">198. House Robber</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/200-number-of-islands/" class="">200. Number of Islands</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/203-remove-linked-list-elements/" class="">203. Remove Linked List Elements</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/206-reverse-linked-list/" class="">206. Reverse Linked List</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/226-invert-binary-tree/" class="">226. Invert Binary Tree</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/232-implement-queue-using-stacks/" class="">232. Implement queue using stacks</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/234-palindrome-linked-list/" class="">234. Palindrome Linked List</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/238-product-of-array-except-self/" class="">238. Product of Array Except Self</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/242-valid-anagram/" class="">242. Valid Anagram</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/257-binary-tree-paths/" class="">257. Binary Tree Paths</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/279-perfect-squares/" class="">279. Perfect Squares</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/283-move-zeroes/" class="">283. Move Zeroes</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/300-longest-increasing-subsequence/" class="">300. Longest Increasing Subsequence</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/303-range-sum-query-immutable/" class="">303. Range Sum Query - Immutable</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/322-coin-change/" class="">322. Coin Change</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/349-intersection-of-two-arrays/" class="">349. Intersection of Two Arrays</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/435-non-overlapping-intervals/" class="">435. Non-overlapping Intervals</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/448-find-all-numbers-disappeared-in-an-array/" class="">448. Find All Numbers Disappeared in an Array</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/509-fibonacci-number/" class="">509. Fibonacci Number</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/572-subtree-of-another-tree/" class="">572. Subtree of Another Tree</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/670-maximum-swap/" class="">670. Maximum Swap</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/700-search-in-a-binary-search-tree/" class="">700. Search in a Binary Search Tree</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/704-binary-search/" class="">704. Binary Search</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/735-asteroid-collision/" class="">735. Asteroid Collision</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/953-verifying-an-alien-dictionary/" class="">953. Verifying an Alien Dictionary</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/ddia-ch-1/" class="">DDIA: Chapter 1</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/ddia-ch-2/" class="">DDIA: Chapter 2</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/ddia-ch-3/" class="">DDIA: Chapter 3</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/ddia-ch-4/" class="">DDIA: Chapter 4</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/ddia-ch-5/" class="active">DDIA: Chapter 5</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/ddia-ch-6/" class="">DDIA: Chapter 6</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+    <a href="/leetcode/posts/python3-local-setup/" class="">Python3 Local Setup</a>
+  
+
+        </li>
+      
+    
+  </ul>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</nav>
+
+
+
+
+  <script>(function(){var menu=document.querySelector("aside.book-menu nav");addEventListener("beforeunload",function(event){localStorage.setItem("menu.scrollTop",menu.scrollTop);});menu.scrollTop=localStorage.getItem("menu.scrollTop");})();</script>
+
+
+ 
+    </aside>
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/leetcode/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <strong>DDIA: Chapter 5</strong>
+
+  <label for="toc-control">
+    <img src="/leetcode/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+  </label>
+</div>
+
+  
+    <input type="checkbox" class="hidden" id="toc-control" />
+    <aside class="hidden clearfix">
+      
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#distributed-data">Distributed Data</a>
+      <ul>
+        <li><a href="#scaling-to-higher-load">Scaling to Higher Load</a></li>
+      </ul>
+    </li>
+  </ul>
+
+  <ul>
+    <li><a href="#replication">Replication</a>
+      <ul>
+        <li><a href="#leaders-and-followers">Leaders and Followers</a></li>
+        <li><a href="#synchronous-vs-asynchronous-replication">Synchronous vs. Asynchronous Replication</a></li>
+        <li><a href="#setting-up-new-followers">Setting Up New Followers</a></li>
+        <li><a href="#handling-node-outages">Handling Node Outages</a></li>
+        <li><a href="#implementation-of-replication-logs">Implementation of Replication Logs</a></li>
+        <li><a href="#problems-with-replication-lag">Problems with Replication Lag</a></li>
+        <li><a href="#reading-your-own-writes">Reading Your Own Writes</a></li>
+        <li><a href="#monotonic-reads">Monotonic Reads</a></li>
+        <li><a href="#consistent-prefix-reads">Consistent Prefix reads</a></li>
+        <li><a href="#solutions-for-replication-lag">Solutions for Replication Lag</a></li>
+        <li><a href="#multi-leader-replication">Multi-Leader Replication</a></li>
+        <li><a href="#handling-write-conflicts">Handling Write Conflicts</a></li>
+        <li><a href="#multi-leader-replication-topologies">Multi-Leader Replication Topologies</a></li>
+        <li><a href="#leaderless-replication">Leaderless Replication</a></li>
+        <li><a href="#writing-to-the-database-when-a-node-is-down">Writing to the Database When a Node Is Down</a></li>
+        <li><a href="#limitations-of-quorum-consistency_">Limitations of Quorum Consistency_</a></li>
+        <li><a href="#sloppy-quorums-and-hinted-handoff">Sloppy Quorums and Hinted Handoff</a></li>
+        <li><a href="#detecting-concurrent-writes">Detecting Concurrent Writes</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+    </aside>
+  
+ 
+      </header>
+
+      
+      
+<article class="markdown">
+  <h1>
+    
+    DDIA: Chapter 5
+  </h1>
+  
+
+
+  
+
+  
+
+
+  <p><h1 id="part-ii-interlude">Part II Interlude</h1>
+<h2 id="distributed-data">Distributed Data</h2>
+<ul>
+<li><em>scalability</em>: spread data volume and/or read/write load to more than a single machine</li>
+<li><em>fault tolerance/high availability</em>: multiple machines provide redundancy</li>
+<li><em>latency</em>: servers at various locations for geographically distributed access</li>
+</ul>
+<h3 id="scaling-to-higher-load">Scaling to Higher Load</h3>
+<ul>
+<li><em>vertical scaling</em> (<em>scaling up</em>): buy a more powerful machine</li>
+<li><em>shared-memory architecture</em>: fast interconnect allows any CPU to access any part of memory/disk
+<ul>
+<li>cons: cost grows faster than linearly; limited fault tolerance</li>
+</ul>
+</li>
+<li><em>shared-disk architecture</em>: independent CPUs/RAM but data is shared between machines via fast network
+<ul>
+<li>cons: contention and overhead of locking limit scalability</li>
+</ul>
+</li>
+<li><em>shared-nothing architecture</em> (<em>horizontal scaling</em>, <em>scaling out</em>): each machine is an independent <em>node</em> , coordination between nodes is done using software/conventional network, no special hardware required
+<ul>
+<li><em>replication</em>: a copy of the same data is on several nodes - provides redundancy, can increase performance</li>
+<li><em>partitioning</em> (<em>sharding</em>): splitting data across nodes</li>
+</ul>
+</li>
+</ul>
+<h1 id="chapter-5">Chapter 5</h1>
+<h2 id="replication">Replication</h2>
+<ul>
+<li><em>replication</em>: keeping a copy of the same data on multiple machines
+<ul>
+<li>to keep data geographically close</li>
+<li>to increase availability in case of failure</li>
+<li>to scale out serving read-based requests</li>
+</ul>
+</li>
+</ul>
+<h3 id="leaders-and-followers">Leaders and Followers</h3>
+<ul>
+<li><em>replica</em>: each node that stores a copy of the databse</li>
+<li><em>leader-based replication</em>(<em>active/passive</em>, <em>master-slave replication</em>):
+<ul>
+<li>most common</li>
+<li>one replica is designated the <em>leader</em> (<em>master</em>,<em>primary</em>): clients must send write requests to the leader which writes locally</li>
+<li>other replicas are <em>followers</em> (<em>read replicas</em>, <em>slaves</em>, <em>secondaries</em>): data changes are sent from leader as part of a <em>replication log</em> (<em>change stream</em>) and u pdates</li>
+<li>built-in feature of many DBs (PostgreSQL, MySQL, MongoDB, etc.) and some message brokers (Kafka, RabbitMQ)</li>
+</ul>
+</li>
+</ul>
+<h3 id="synchronous-vs-asynchronous-replication">Synchronous vs. Asynchronous Replication</h3>
+<ul>
+<li><em>synchronous</em>: leader waits until each follower reports the write before making the write visible to client
+<ul>
+<li>follower is guaranteed to have up-to-date-data</li>
+<li>huge disadvantage if follower doesn&rsquo;t respond/write cannot be processed as iti s blocking</li>
+</ul>
+</li>
+<li><em>semi-synchronous</em>: if the synchronous follower is unavailable, an asynchronous follower  is m ade synchronous</li>
+<li><em>asynchronous</em>: leader sends message but doesn&rsquo;tw ait for response
+<ul>
+<li>weakens durability but is widely used</li>
+<li>if leader fails, non-replicated writes are lost</li>
+<li>can continue processing writes even if followers have fallen behind</li>
+</ul>
+</li>
+<li>research into performant synchronous replication (e.g. <em>chain replication</em>)</li>
+</ul>
+<h3 id="setting-up-new-followers">Setting Up New Followers</h3>
+<ul>
+<li>copying data files is inconsistent, locking isn&rsquo;t high availability</li>
+<li>can take snapshots of leader and sync differences since</li>
+</ul>
+<h3 id="handling-node-outages">Handling Node Outages</h3>
+<ul>
+<li><strong>follower failure</strong> - if a follower crashes it can catch-up from leader based on logs</li>
+<li><strong>leader failure</strong> - <em>failover</em>: a follower must be promoted, clients need to be rerouted for writes, followers need to be rerouted for data changes
+<ul>
+<li>can happen manually</li>
+<li>problematic if an old leader rejoins (what to do with out-of-sync writes? discards can cause stampeding inconsistency)</li>
+<li><em>split brain</em>: two  nodes both believe they are the leader</li>
+<li>timeout should be chosen with care</li>
+</ul>
+</li>
+</ul>
+<h3 id="implementation-of-replication-logs">Implementation of Replication Logs</h3>
+<ul>
+<li><em>statement-based replication</em>: leader can log every write request (<em>statement</em>) =&gt; need care around nondeterministic functions (<code>now()</code>), dependencies on existing data/ordering, statements thath ave side effects</li>
+<li><em>write-ahead log (WAL) shipping</em>: log can be used to build replicas =&gt; closely coupled tos torage engine/format making changes difficult</li>
+<li><em>logical (row-based) log replication</em>: use different log formats for replication and storage engine (<em>logical log</em>, rather than <em>physical</em> data representation)
+<ul>
+<li>better for backwards compatibility, parsing in  external applications</li>
+</ul>
+</li>
+<li><em>trigger-based replication</em>: can register custom application  code that i s  automatically executed (<em>triggers</em>, <em>stored procedures</em>) - has greater overhead</li>
+</ul>
+<h3 id="problems-with-replication-lag">Problems with Replication Lag</h3>
+<ul>
+<li><em>read-scaling</em> architecture</li>
+<li><em>eventual consistency</em>: followers eventually catchu up to consistency withleader</li>
+</ul>
+<h3 id="reading-your-own-writes">Reading Your Own Writes</h3>
+<ul>
+<li><em>read-after-write-consistency</em> (<em>read-your-writes-consistency</em>): readers see updates they submitted themselves
+<ul>
+<li>can mitigate by reading user&rsquo;s own profile from reader but not good when many things are editable</li>
+<li>can approach with timestamp-based methods</li>
+<li>problematic across datacenters</li>
+</ul>
+</li>
+</ul>
+<h3 id="monotonic-reads">Monotonic Reads</h3>
+<ul>
+<li>asynchronous can see data <em>moving backwards in time</em> when reading from a follower where data has propagated and not propagated</li>
+<li>can mitigate by ensuring a user always makes reads from the same replica (have to think about  failure)</li>
+</ul>
+<h3 id="consistent-prefix-reads">Consistent Prefix reads</h3>
+<ul>
+<li>causality/dependency can be violated when writing from  multiple clients</li>
+<li>can mitigate by writing causal events to the same partition, but efficiency cost</li>
+</ul>
+<h3 id="solutions-for-replication-lag">Solutions for Replication Lag</h3>
+<ul>
+<li><em>transactions</em> can provide stronger guarantees</li>
+</ul>
+<h3 id="multi-leader-replication">Multi-Leader Replication</h3>
+<ul>
+<li><em>multi-leader</em> configuration (<em>master-master</em>, <em>active/active replication</em>): each leader is a follower to other leaders (e.g. multi-datacenter, clients with offline operation, collaborative editing)
+<ul>
+<li><em>performance</em>: writes can be processed in local datacenters</li>
+<li><em>tolerance of datacenter outages</em></li>
+<li><em>tolerance of network problems</em></li>
+<li>disadvantage that data may be concurrently modified, often retrofitted solutions</li>
+</ul>
+</li>
+</ul>
+<h3 id="handling-write-conflicts">Handling Write Conflicts</h3>
+<ul>
+<li>conflict resolution required when concurrent wwrites are allowed</li>
+<li>can make synchronous but would lose multi-leader advantage</li>
+<li>can ensure writes for a record go througha particularr leader</li>
+<li>can give writes, replicas unique IDs</li>
+<li>can try to merge values or use a data structure that preserves all information (resolve conflict later)</li>
+<li>can resolve conflict <em>on write</em> or <em>on read</em></li>
+<li>can use special data structures/algorithms (<em>conflict-free replicated datatypes</em> (<em>CRDTs</em>) (automatic set/map/list/etc. resolution), <em>mergeable persistent data structures</em> (similar to Git), <em>operational transformation</em> for collaborative editing)</li>
+</ul>
+<h3 id="multi-leader-replication-topologies">Multi-Leader Replication Topologies</h3>
+<ul>
+<li><em>circular topology</em>: each leader is dependent on subsequent leader</li>
+<li><em>star topology</em>: each leader depends on centralized leader</li>
+<li><em>all-to-all topology</em>: all leaders communicate with each other</li>
+<li>circular and star difficult in case of node failure</li>
+<li>timestamps are insufficient for conflict resolution (not sufficiently in sync)</li>
+</ul>
+<h3 id="leaderless-replication">Leaderless Replication</h3>
+<ul>
+<li>e.g. Dynamo, Riak, Cassandra, Voldemort</li>
+<li>client or coodrinatorn ode sends writes to several replicas</li>
+<li>consesus-driven reads</li>
+</ul>
+<h3 id="writing-to-the-database-when-a-node-is-down">Writing to the Database When a Node Is Down</h3>
+<ul>
+<li>just write to available nodes</li>
+<li>read will be driven by consensus/quorum</li>
+<li>eventual consistency:
+<ul>
+<li><em>read repair</em>: detect stale responses during read and update</li>
+<li><em>anti-entropy process</em>: background process actively looks for differences in data between replicas</li>
+</ul>
+</li>
+<li>quorums can be tuned:
+<ul>
+<li><em>n</em> replicas</li>
+<li><em>w</em> nodes where writes are confirmed</li>
+<li><em>r</em> nodes queried per read</li>
+<li>can set <em>w</em> = <em>r</em> = <em>(n + 1) / 2</em> with odd <em>n</em></li>
+</ul>
+</li>
+</ul>
+<h3 id="limitations-of-quorum-consistency_">Limitations of Quorum Consistency_</h3>
+<ul>
+<li>quorums are not necessarily majorities =&gt; the set of nodes used by read and write operations need to overlap in at least one node</li>
+<li>smaller <em>r</em> and <em>w</em> means stale valuesa rem ore likely</li>
+<li>monitoring stalenessi s difficult</li>
+</ul>
+<h3 id="sloppy-quorums-and-hinted-handoff">Sloppy Quorums and Hinted Handoff</h3>
+<ul>
+<li><em>sloppy quorum</em>: accept writes to nodes that are reachable even if they aren&rsquo;t among the <em>n</em> nodes on which the value usually lives (e.g. due to network interruptions)</li>
+<li><em>hinted handoff</em>:  writes that an available node accepted are sent to appropriate &ldquo;home&rdquo; nodes</li>
+<li><em>multi-datacenter operation</em>: each write from a client is sent to all replicas regardless of datacenter, higher-latency writes to other datacenters can be configured to be asynchronous</li>
+</ul>
+<h3 id="detecting-concurrent-writes">Detecting Concurrent Writes</h3>
+<ul>
+<li>concurrent writes can lead to inconsistencies in quorum</li>
+<li>overwites would make nodes permanently inconsistent</li>
+<li><em>last write wins</em>: discarding older writes, costs durability =&gt; safe only when a key is written once and immutable (e.g. use UUID as key)</li>
+<li>concurrency is difficult to define =&gt; when two operations are unaware of each other</li>
+<li>can read, version, merge (see grocery cart single replica example p. 189)</li>
+<li><em>version vector</em>: version number per replica in addition to per key</li>
+</ul>
+</p>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex justify-between">
+
+
+
+
+
+</div>
+
+ 
+        
+      </footer>
+
+      
+  
+ 
+
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+    <aside class="book-toc">
+      
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#distributed-data">Distributed Data</a>
+      <ul>
+        <li><a href="#scaling-to-higher-load">Scaling to Higher Load</a></li>
+      </ul>
+    </li>
+  </ul>
+
+  <ul>
+    <li><a href="#replication">Replication</a>
+      <ul>
+        <li><a href="#leaders-and-followers">Leaders and Followers</a></li>
+        <li><a href="#synchronous-vs-asynchronous-replication">Synchronous vs. Asynchronous Replication</a></li>
+        <li><a href="#setting-up-new-followers">Setting Up New Followers</a></li>
+        <li><a href="#handling-node-outages">Handling Node Outages</a></li>
+        <li><a href="#implementation-of-replication-logs">Implementation of Replication Logs</a></li>
+        <li><a href="#problems-with-replication-lag">Problems with Replication Lag</a></li>
+        <li><a href="#reading-your-own-writes">Reading Your Own Writes</a></li>
+        <li><a href="#monotonic-reads">Monotonic Reads</a></li>
+        <li><a href="#consistent-prefix-reads">Consistent Prefix reads</a></li>
+        <li><a href="#solutions-for-replication-lag">Solutions for Replication Lag</a></li>
+        <li><a href="#multi-leader-replication">Multi-Leader Replication</a></li>
+        <li><a href="#handling-write-conflicts">Handling Write Conflicts</a></li>
+        <li><a href="#multi-leader-replication-topologies">Multi-Leader Replication Topologies</a></li>
+        <li><a href="#leaderless-replication">Leaderless Replication</a></li>
+        <li><a href="#writing-to-the-database-when-a-node-is-down">Writing to the Database When a Node Is Down</a></li>
+        <li><a href="#limitations-of-quorum-consistency_">Limitations of Quorum Consistency_</a></li>
+        <li><a href="#sloppy-quorums-and-hinted-handoff">Sloppy Quorums and Hinted Handoff</a></li>
+        <li><a href="#detecting-concurrent-writes">Detecting Concurrent Writes</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+ 
+    </aside>
+    
+  </main>
+
+  
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

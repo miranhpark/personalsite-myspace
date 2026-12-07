@@ -1,0 +1,40 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+canvas {
+  display: block;
+}
+
+a {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 18px;
+  color: plum;
+  text-align: center;
+  width: 200px;
+}
+
+.loading {
+  font-family: 'Press Start 2P', cursive;
+  color: white;
+}
+
+button {
+  font-family: 'Press Start 2P', cursive;
+  color: white !important;
+}
+
+button span.icon {
+  font-family: 'Arial', sans-serif;
+  font-size: 26px;
+  margin-left: -10px;
+}
+
+button span.icon-large {
+  font-family: 'Arial', sans-serif;
+  font-size: 42px;
+  margin-left -30px;
+  }
+

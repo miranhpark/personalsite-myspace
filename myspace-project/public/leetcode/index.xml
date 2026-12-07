@@ -1,0 +1,708 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Interview Practice</title>
+    <link>http://miranpark.com/leetcode/</link>
+    <description>Recent content on Interview Practice</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    
+	<atom:link href="http://miranpark.com/leetcode/index.xml" rel="self" type="application/rss+xml" />
+    
+    
+    <item>
+      <title>1. Two Sum</title>
+      <link>http://miranpark.com/leetcode/posts/1-two-sum/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/1-two-sum/</guid>
+      <description>[Easy] &amp;ldquo;Given an array of integers, return indices of the two numbers such that they add up to a specific target.&amp;quot;
+ Link to Leetcode
+Python3: class Solution: def twoSum(self, nums: List[int], target: int) -&amp;gt; List[int]: elems = {} for idx, num in enumerate(nums): diff = target - num if elems.get(num) is not None: return [elems[num], idx] # store complement index elems[diff] = idx Go: func twoSum(nums []int, target int) []int { candidates := make(map[int]int) for i, num := range nums { for candidate, index := range candidates { // don&amp;#39;t search for current candidate; check if solution  if (index !</description>
+    </item>
+    
+    <item>
+      <title>5. Longest Palindromic Substring</title>
+      <link>http://miranpark.com/leetcode/posts/5-longest-palindromic-substring/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/5-longest-palindromic-substring/</guid>
+      <description>[Medium] &amp;ldquo;Given a string s, find the longest palindromic substring in s.&amp;quot;
+ Link to Leetcode
+Note: old solution, should review (TODO:)
+Python3: class Solution: def longestPalindrome(self, s: str) -&amp;gt; str: max_ss = {} if s == &amp;#34;&amp;#34;: return &amp;#34;&amp;#34; elif len(s) == 1: return s else: for i in range(0, len(s)): for j in range(i + 1, len(s) + 1): ss = s[i:j] if ss == ss[::-1]: max_ss[len(ss)] = ss return max_ss[max(max_ss.</description>
+    </item>
+    
+    <item>
+      <title>7. Reverse Integer</title>
+      <link>http://miranpark.com/leetcode/posts/7-reverse-integer/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/7-reverse-integer/</guid>
+      <description>[Easy] &amp;ldquo;Given a 32-bit signed integer, reverse digits of an integer.&amp;quot;
+ Link to Leetcode
+Note: old solution, should review (TODO:)
+Python3: class Solution: def reverse(self, x: int) -&amp;gt; int: s = str(x) max_int = 2**31 - 1 if s[0] == &amp;#39;-&amp;#39;: n = True s = s[1:] else: n = False if int(s[::-1]) &amp;lt; max_int: if n: return -int(s[::-1]) else: return int(s[::-1]) else: return 0 </description>
+    </item>
+    
+    <item>
+      <title>19. Merge Intervals</title>
+      <link>http://miranpark.com/leetcode/posts/19-remove-nth-node/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/19-remove-nth-node/</guid>
+      <description>[Medium] &amp;ldquo;Given a linked list, remove the n-th node from the end of list and return its head.&amp;quot;
+ Link to Leetcode
+Python3: # Definition for singly-linked list. # class ListNode: # def __init__(self, val=0, next=None): # self.val = val # self.next = next class Solution: def removeNthFromEnd(self, head: ListNode, n: int) -&amp;gt; ListNode: if (not head) or (not head.next): return None pointer_left = head pointer_right = head # shift pointer right by n  for i in range(0, n): pointer_right = pointer_right.</description>
+    </item>
+    
+    <item>
+      <title>20. Valid Parentheses</title>
+      <link>http://miranpark.com/leetcode/posts/20-valid-parentheses/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/20-valid-parentheses/</guid>
+      <description>[Easy] &amp;ldquo;Given a string containing just the characters &amp;lsquo;(&#39;, &amp;lsquo;)&#39;, &amp;lsquo;{&#39;, &amp;lsquo;}&#39;, &amp;lsquo;[&amp;rsquo; and &amp;lsquo;]&#39;, determine if the input string is valid, i.e. open brackets must be closed by the same type of brackets; open brackets must be closed in the correct order; an empty string is considered valid.&amp;quot;
+ Link to Leetcode
+Note: old solution, should review (TODO:)
+Python3: class Solution: def isValid(self, s: str) -&amp;gt; bool: stack = [] valid = { &amp;#39;(&amp;#39;: &amp;#39;)&amp;#39;, &amp;#39;{&amp;#39;: &amp;#39;}&amp;#39;, &amp;#39;[&amp;#39;: &amp;#39;]&amp;#39; } if len(s) == 1: return False for c in s: if c in valid.</description>
+    </item>
+    
+    <item>
+      <title>21. Merge Two Sorted Lists</title>
+      <link>http://miranpark.com/leetcode/posts/21-merge-two-sorted-lists/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/21-merge-two-sorted-lists/</guid>
+      <description>[Easy] &amp;ldquo;Merge two sorted linked lists and return it as a new list.&amp;quot;
+ Link to Leetcode
+Note: old solution, should review (TODO:)
+Python3: # Definition for singly-linked list. # class ListNode: # def __init__(self, x): # self.val = x # self.next = None class Solution: def mergeTwoLists(self, l1: ListNode, l2: ListNode) -&amp;gt; ListNode: if l1 and l2: if l1.val &amp;lt;= l2.val: l = l1 l1 = l1.next else: l = l2 l2 = l2.</description>
+    </item>
+    
+    <item>
+      <title>24. Swap Nodes in Pairs</title>
+      <link>http://miranpark.com/leetcode/posts/24-swap-nodes-in-pairs/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/24-swap-nodes-in-pairs/</guid>
+      <description>[Medium] &amp;ldquo;Given a linked list, swap every two adjacent nodes and return its head.&amp;quot;
+ Link to Leetcode
+Note: not sure if this is correct given the LC asks to &amp;ldquo;modify the values in the list&amp;rsquo;s nodes&amp;rdquo;
+Python3: # Definition for singly-linked list. # class ListNode: # def __init__(self, x): # self.val = x # self.next = None class Solution: def swapPairs(self, head: ListNode) -&amp;gt; ListNode: if head != None: curr_node_val = head.</description>
+    </item>
+    
+    <item>
+      <title>34. Find First and Last Position of Element in Sorted Array</title>
+      <link>http://miranpark.com/leetcode/posts/34-find-first-and-last-position-of-element-in-sorted-array/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/34-find-first-and-last-position-of-element-in-sorted-array/</guid>
+      <description>[Medium] &amp;ldquo;Given an array of integers sorted in ascending order, find the starting and ending position of a target value, in O(log n) (otherwise return [-1, -1]).&amp;quot;
+ Link to Leetcode
+Note: absoutely hated this one, still hard to understand even looking a the solution, maybe too tired for it.
+Python3: class Solution: def searchRange(self, nums: List[int], target: int) -&amp;gt; List[int]: left = self.search_index(nums, target, True) if left == len(nums) or nums[left] !</description>
+    </item>
+    
+    <item>
+      <title>56. Merge Intervals</title>
+      <link>http://miranpark.com/leetcode/posts/56-merge-intervals/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/56-merge-intervals/</guid>
+      <description>[Medium] &amp;ldquo;Given a collection of intervals, merge all overlapping intervals.&amp;quot;
+ Link to Leetcode
+Python3: class Solution: def merge(self, intervals: List[List[int]]) -&amp;gt; List[List[int]]: if len(intervals) &amp;lt;= 1: return intervals else: res = [] sorted_intervals = sorted(intervals) last_low = sorted_intervals[0][0] last_high = sorted_intervals[0][1] for i in range(1, len(sorted_intervals)): current = sorted_intervals[i] if current[0] &amp;lt;= last_high: # merge, taking larger window last_high = max(last_high, current[1]) else: # add last to res and track next interval res.</description>
+    </item>
+    
+    <item>
+      <title>62. Unique Paths</title>
+      <link>http://miranpark.com/leetcode/posts/62-unique-paths/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/62-unique-paths/</guid>
+      <description>[Medium] &amp;ldquo;A robot is located at the top-left corner of a m x n grid, and can only move right or down. How many possible unique paths are there?&amp;quot;
+ Link to Leetcode
+Python3: class Solution: # # recursive solution - times out # def uniquePaths(self, m: int, n: int) -&amp;gt; int: # if (m == 1) or (n == 1): # return 1 # # first step right # right_step = self.</description>
+    </item>
+    
+    <item>
+      <title>70. Climbing Stairs</title>
+      <link>http://miranpark.com/leetcode/posts/70-climbing-stairs/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/70-climbing-stairs/</guid>
+      <description>[Easy] &amp;ldquo;Return the nth Fibonacci number.&amp;quot;
+ Link to Leetcode
+Python3: class Solution: # def climbStairs(self, n: int) -&amp;gt; int: # if n &amp;lt;= 2: # return n # else: # res = [0, 1, 2] # for i in range(3, n + 1): # # calculate 1 step before, 2 steps before # res.append(res[i - 1] + res[i - 2]) # return res[n] def climbStairs(self, n: int) -&amp;gt; int: if n &amp;lt;= 2: return n else: two_steps_before = 1 one_steps_before = 2 for i in range(3, n + 1): # same as above but just keep track of the last 2 previous current = two_steps_before + one_steps_before two_steps_before = one_steps_before one_steps_before = current return current </description>
+    </item>
+    
+    <item>
+      <title>78. Subsets</title>
+      <link>http://miranpark.com/leetcode/posts/78-subsets/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/78-subsets/</guid>
+      <description>[Medium] &amp;ldquo;Given a set of distinct integers, nums, return all possible subsets (the power set), withotu duplicate subsets.&amp;quot;
+ Link to Leetcode
+Note: old solution, should review (TODO:)
+Python3: class Solution: def subsets(self, nums: List[int]) -&amp;gt; List[List[int]]: res = [[]] for num in nums: size = len(res) for i in range(size): res.append(res[i] + [num]) return res </description>
+    </item>
+    
+    <item>
+      <title>80. Spiral Matrix</title>
+      <link>http://miranpark.com/leetcode/posts/54-spiral-matrix/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/54-spiral-matrix/</guid>
+      <description>[Medium] &amp;ldquo;Given a matrix of m x n elements (m rows, n columns), return all elements of the matrix in spiral order.&amp;quot;
+ Link to Leetcode
+Python3: class Solution: def spiralOrder(self, matrix: List[List[int]]) -&amp;gt; List[int]: if not matrix: return [] res = [] height = len(matrix) width = len(matrix[0]) right = width - 1 bottom = height - 1 top = left = 0 while len(res) &amp;lt; (height * width): # left to right for i in range(left, right + 1): res.</description>
+    </item>
+    
+    <item>
+      <title>80. Subsets II</title>
+      <link>http://miranpark.com/leetcode/posts/80-subsets-ii/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/80-subsets-ii/</guid>
+      <description>[Medium] &amp;ldquo;Given a collection of integers that might contain duplicates, nums, return all possible subsets (the power set), without duplicate subsets.&amp;quot;
+ Link to Leetcode
+Note: old solution, should review (TODO:)
+Python3: class Solution: def subsetsWithDup(self, nums: List[int]) -&amp;gt; List[List[int]]: res = [[]] for num in nums: size = len(res) for i in range(size): next_set = sorted(res[i] + [num]) if next_set not in res: res.append(next_set) return res </description>
+    </item>
+    
+    <item>
+      <title>91. Decode Ways</title>
+      <link>http://miranpark.com/leetcode/posts/91-decode-ways/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/91-decode-ways/</guid>
+      <description>[Medium] &amp;ldquo;A message containing letters from A-Z is being encoded to integers 1-26.&amp;quot;
+ Link to Leetcode
+Python3: class Solution: def numDecodings(self, s: str) -&amp;gt; int: # says non-empty but good to check :) if not s: return 0 res = [0] * (len(s) + 1) res[0] = 1 res[1] = 0 if s[0] == &amp;#34;0&amp;#34; else 1 for i in range(2, len(s) + 1): # decode one if int(s[i-1:i]) &amp;gt; 0: res[i] += res[i - 1] # decode two if 10 &amp;lt;= int(s[i-2:i]) &amp;lt;= 26: res[i] += res[i - 2] return res[-1] </description>
+    </item>
+    
+    <item>
+      <title>101. Symmetric Tree</title>
+      <link>http://miranpark.com/leetcode/posts/101-symmetric-tree/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/101-symmetric-tree/</guid>
+      <description>[Medium] &amp;ldquo;Given a binary tree, check whether it is a mirror of itself (ie, symmetric around its center).&amp;quot;
+ Link to Leetcode
+Python3: # Definition for a binary tree node. # class TreeNode: # def __init__(self, x): # self.val = x # self.left = None # self.right = None class Solution: def isSymmetric(self, root: TreeNode) -&amp;gt; bool: if not root: return True else: return self.checkSymmetric(root.left, root.right) def checkSymmetric(self, left: TreeNode, right: TreeNode): if not left and not right: # symmetric terminal nodes return True elif (not left and right) or (left and not right): # one node terminal when other isn&amp;#39;t return False elif left.</description>
+    </item>
+    
+    <item>
+      <title>102. Binary Tree Level Order Traversal</title>
+      <link>http://miranpark.com/leetcode/posts/102-binary-tree-level-order-traversal/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/102-binary-tree-level-order-traversal/</guid>
+      <description>[Medium] &amp;ldquo;Given a binary tree, return the level order traversal of its nodes&amp;rsquo; values. (ie, from left to right, level by level).&amp;quot;
+ Link to Leetcode
+Note: old solution, should review (TODO:)
+Python3: # Definition for a binary tree node. # class TreeNode: # def __init__(self, x): # self.val = x # self.left = None # self.right = None class Solution: def levelOrder(self, root: TreeNode) -&amp;gt; List[List[int]]: result = [] if not root: current = [] else: current = [root] while current !</description>
+    </item>
+    
+    <item>
+      <title>104. Maximum Depth of Binary Tree</title>
+      <link>http://miranpark.com/leetcode/posts/104-maximum-depth-of-binary-tree/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/104-maximum-depth-of-binary-tree/</guid>
+      <description>[Easy] &amp;ldquo;Given a binary tree, find its maximum depth.&amp;quot;
+ Link to Leetcode
+Note: old solution, should review (TODO:)
+Python3: class Solution: def majorityElement(self, nums: List[int]) -&amp;gt; int: uniq_nums = list(set(nums)) max_count_and_num = [0,0] target = len(nums) / 2 for n in uniq_nums: if nums.count(n) &amp;gt; target: return n if nums.count(n) &amp;gt; max_count_and_num[0]: max_count_and_num[0] = nums.count(n) max_count_and_num[1] = n return max_count_and_num[1] </description>
+    </item>
+    
+    <item>
+      <title>105. Construct Binary Tree from Preorder and Inorder Traversal</title>
+      <link>http://miranpark.com/leetcode/posts/105-construct-binary-tree-from-preorder-and-inorder-traversal/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/105-construct-binary-tree-from-preorder-and-inorder-traversal/</guid>
+      <description>[Medium] &amp;ldquo;Given preorder and inorder traversal of a tree, construct the binary tree..&amp;quot;
+ Link to Leetcode
+Python3: # Definition for a binary tree node. # class TreeNode: # def __init__(self, val=0, left=None, right=None): # self.val = val # self.left = left # self.right = right class Solution: def buildTree(self, preorder: List[int], inorder: List[int]) -&amp;gt; TreeNode: if (not preorder) or (not inorder): return None # root is start of preorder root_val = preorder.</description>
+    </item>
+    
+    <item>
+      <title>106. Construct Binary Tree From Inorder and Postorder Traversal</title>
+      <link>http://miranpark.com/leetcode/posts/106-construct-binary-tree-from-inorder-and-postorder-traversal/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/106-construct-binary-tree-from-inorder-and-postorder-traversal/</guid>
+      <description>[Medium] &amp;ldquo;Given inorder and postorder traversal of a tree, construct the binary tree..&amp;quot;
+ Link to Leetcode
+Python3: # Definition for a binary tree node. # class TreeNode: # def __init__(self, val=0, left=None, right=None): # self.val = val # self.left = left # self.right = right class Solution: def buildTree(self, inorder: List[int], postorder: List[int]) -&amp;gt; TreeNode: if (not inorder) or (not postorder): return None # root is end of postorder root_val = postorder.</description>
+    </item>
+    
+    <item>
+      <title>111. Minimum Depth of Binary Tree</title>
+      <link>http://miranpark.com/leetcode/posts/111-minimum-depth-of-binary-tree/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/111-minimum-depth-of-binary-tree/</guid>
+      <description>[Easy] &amp;ldquo;Given a binary tree, find its minimum depth.&amp;quot;
+ Link to Leetcode
+Note: old solution, should review (TODO:)
+Python3: # Definition for a binary tree node. # class TreeNode: # def __init__(self, x): # self.val = x # self.left = None # self.right = None class Solution: def minDepth(self, root: TreeNode) -&amp;gt; int: def search_node(root, count=0): if not root: return count else: count += 1 if root.left and not root.</description>
+    </item>
+    
+    <item>
+      <title>118. Pascal&#39;s Triangle</title>
+      <link>http://miranpark.com/leetcode/posts/118-pascals-triangle/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/118-pascals-triangle/</guid>
+      <description>[Easy] &amp;ldquo;Given a non-negative integer numRows, generate the first numRows of Pascal&amp;rsquo;s triangle.&amp;quot;
+ Link to Leetcode
+Python3: class Solution: def generate(self, numRows: int) -&amp;gt; List[List[int]]: res = [] for i in range(0, numRows): if i == 0: res.append([1]) else: last = res[i - 1] row_inner = [(last[j - 1] + last[j]) for j in range(1, len(last))] res.append([1] + row_inner + [1]) return res </description>
+    </item>
+    
+    <item>
+      <title>119. Pascal&#39;s Triangle II</title>
+      <link>http://miranpark.com/leetcode/posts/119-pascals-triangle-ii/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/119-pascals-triangle-ii/</guid>
+      <description>[Easy] &amp;ldquo;Given a non-negative index k where k ≤ 33, return the kth index row of the Pascal&amp;rsquo;s triangle.&amp;quot;
+ Link to Leetcode
+Python3: class Solution: def getRow(self, rowIndex: int) -&amp;gt; List[int]: last = [] res = [] for i in range(0, rowIndex + 1): if i == 0: last = [1] res = [1] else: last = res row_inner = [(last[j - 1] + last[j]) for j in range(1, len(last))] res = [1] + row_inner + [1] return res </description>
+    </item>
+    
+    <item>
+      <title>121. Best Time to Buy and Sell Stock</title>
+      <link>http://miranpark.com/leetcode/posts/121-best-time-to-buy-and-sell-stock/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/121-best-time-to-buy-and-sell-stock/</guid>
+      <description>[Easy] &amp;ldquo;Given at most one transaction, find the maximum profit from an array for which the ith element is the price of a given stock on day i. Note that you cannot sell a stock before you buy one.&amp;quot;
+ Link to Leetcode
+Python3: class Solution: def maxProfit(self, prices: List[int]) -&amp;gt; int: if len(prices) &amp;lt;= 1: return 0 min_price = prices[0] max_profit = 0 for price in prices: max_profit = max(max_profit, price - min_price) min_price = min(price, min_price) return max_profit Go: func maxProfit(prices []int) int { if len(prices) == 0 { return 0 } low := prices[0] diff := 0 for i, price := range prices { if price &amp;lt; low { // check rest of slice for biggest difference  max := maxSlice(prices[i:]) if (max - price) &amp;gt; diff { low = price diff = max - price } } else { if (price - low) &amp;gt; diff { diff = price - low } } } return diff } func maxSlice (slice []int) int { if len(slice) == 0 { return 0 } max := 0 for i, elem := range slice { if i == 0 || elem &amp;gt; max { max = elem } } return max } </description>
+    </item>
+    
+    <item>
+      <title>125. Valid Palindrome</title>
+      <link>http://miranpark.com/leetcode/posts/125-valid-palindrome/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/125-valid-palindrome/</guid>
+      <description>[Easy] &amp;ldquo;Given a string, determine if it is a palindrome, considering only alphanumeric characters and ignoring cases.&amp;quot;
+ Link to Leetcode
+Note: heavily downvoted, no need to review.
+Python3: class Solution: def isPalindrome(self, s: str) -&amp;gt; bool: strps = &amp;#39;&amp;#39;.join(x for x in s if x.isalnum()).lower() if strps[::-1] == strps: return True else: return False </description>
+    </item>
+    
+    <item>
+      <title>136. Single Number</title>
+      <link>http://miranpark.com/leetcode/posts/136-single-number/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/136-single-number/</guid>
+      <description>[Easy] &amp;ldquo;Given a non-empty array of integers, every element appears twice except for one. Find that single one in, O(n).&amp;quot;
+ Link to Leetcode
+Python3: class Solution: def singleNumber(self, nums: List[int]) -&amp;gt; int: saved = {} for num in nums: if not saved.get(num): saved[num] = 1 else: del saved[num] return list(saved.keys())[0] Go: func singleNumber(nums []int) int { seen := make(map[int]int) var res int for _, num := range nums { if seen[num] == 0 { seen[num] = 1 } else { delete(seen, num) } } for key, _ := range seen { res = key } return res } </description>
+    </item>
+    
+    <item>
+      <title>141. Linked List Cycle</title>
+      <link>http://miranpark.com/leetcode/posts/141-linked-list-cycle/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/141-linked-list-cycle/</guid>
+      <description>[Easy] &amp;ldquo;Given a linked list, determine if it has a cycle in it.&amp;quot;
+ Link to Leetcode
+Python3: class Solution: # def hasCycle(self, head: ListNode) -&amp;gt; bool: # seen = {} # next_node = head # while next_node: # if seen.get(next_node) != None: # return True # else: # seen[next_node] = 0 # next_node = next_node.next # return False def hasCycle(self, head: ListNode) -&amp;gt; bool: if not head: return False slow = head fast = head.</description>
+    </item>
+    
+    <item>
+      <title>155. Min Stack</title>
+      <link>http://miranpark.com/leetcode/posts/155-min-stack/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/155-min-stack/</guid>
+      <description>[Medium] &amp;ldquo;Design a stack that supports push, pop, top, and retrieving the minimum element in constant time.&amp;quot;
+ Link to Leetcode
+Python3: class MinStack: def __init__(self): self.stack = [] def push(self, x: int) -&amp;gt; None: if (len(self.stack) == 0) or (x &amp;lt; self.stack[-1][1]): stack_min = x else: stack_min = self.stack[-1][1] self.stack.append((x, stack_min)) def pop(self) -&amp;gt; None: self.stack.pop() def top(self) -&amp;gt; int: return self.stack[-1][0] def getMin(self) -&amp;gt; int: return self.stack[-1][1] </description>
+    </item>
+    
+    <item>
+      <title>160. Intersection of Two Linked Lists</title>
+      <link>http://miranpark.com/leetcode/posts/160-intersection-of-two-linked-lists/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/160-intersection-of-two-linked-lists/</guid>
+      <description>[Easy] &amp;ldquo;Find the node at which the intersection of two singly linked lists begins&amp;rdquo;
+ Link to Leetcode
+Python3: # Definition for singly-linked list. # class ListNode: # def __init__(self, x): # self.val = x # self.next = None class Solution: def getIntersectionNode(self, headA: ListNode, headB: ListNode) -&amp;gt; ListNode: pointer_a = headA pointer_b = headB # basically, append list a onto list b and # vice-versa and traverse both simultaneously while pointer_a !</description>
+    </item>
+    
+    <item>
+      <title>169. Majority Element</title>
+      <link>http://miranpark.com/leetcode/posts/169-majority-element/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/169-majority-element/</guid>
+      <description>[Easy] &amp;ldquo;Given an array of size n, find the majority element. The majority element is the element that appears more than ⌊ n/2 ⌋ times.&amp;quot;
+ Link to Leetcode
+Note: old solution, should review (TODO:)
+Python3: class Solution: def majorityElement(self, nums: List[int]) -&amp;gt; int: uniq_nums = list(set(nums)) max_count_and_num = [0,0] target = len(nums) / 2 for n in uniq_nums: if nums.count(n) &amp;gt; target: return n if nums.count(n) &amp;gt; max_count_and_num[0]: max_count_and_num[0] = nums.</description>
+    </item>
+    
+    <item>
+      <title>198. House Robber</title>
+      <link>http://miranpark.com/leetcode/posts/198-house-robber/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/198-house-robber/</guid>
+      <description>[Easy] &amp;ldquo;Police will automatically contact the police if two adjacent houses were broken into on the same night. Given a list of non-negative integers representing the amount of money of each house, determine the maximum amount of money you can rob tonight without alerting the police.&amp;quot;
+ Link to Leetcode
+Python3: # recursion + memoization def rob(self, nums: List[int]) -&amp;gt; int: memo = [-1] * len(nums) return self.plan(nums, len(nums) - 1, memo) def plan(self, nums, i, memo): if i &amp;lt; 0: return 0 elif memo[i] &amp;gt;= 0: return memo[i] else: rob_curr = self.</description>
+    </item>
+    
+    <item>
+      <title>200. Number of Islands</title>
+      <link>http://miranpark.com/leetcode/posts/200-number-of-islands/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/200-number-of-islands/</guid>
+      <description>[Medium] &amp;ldquo;Given a 2d grid map of &amp;lsquo;1&amp;rsquo;s (land) and &amp;lsquo;0&amp;rsquo;s (water), count the number of islands.&amp;quot;
+ Link to Leetcode
+Note: good to revisit and re-solve with BFS (TODO:)
+Python3: class Solution: def numIslands(self, grid: List[List[str]]) -&amp;gt; int: if grid == []: return 0 count = 0 state = grid width = len(grid[0]) height = len(grid) def search(x, y): state[y][x] = 0 # search horizontal if ((x + 1) &amp;lt; width) and (state[y][x + 1] == &amp;#34;1&amp;#34;): search(x + 1, y) if ((x - 1) &amp;gt;= 0) and (state[y][x - 1] == &amp;#34;1&amp;#34;): search(x - 1, y) # search vertical if ((y + 1) &amp;lt; height) and (state[y + 1][x] == &amp;#34;1&amp;#34;): search(x, y + 1) if ((y - 1) &amp;gt;= 0) and (state[y - 1][x] == &amp;#34;1&amp;#34;): search(x, y - 1) for h in range(height): for w in range(width): if state[h][w] == &amp;#34;1&amp;#34;: # search land and mutate state count += 1 search(w, h) return count </description>
+    </item>
+    
+    <item>
+      <title>203. Remove Linked List Elements</title>
+      <link>http://miranpark.com/leetcode/posts/203-remove-linked-list-elements/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/203-remove-linked-list-elements/</guid>
+      <description>[Easy] &amp;ldquo;Remove all elements from a linked list of integers that have value &amp;lsquo;val&amp;rsquo;.&amp;quot;
+ Link to Leetcode
+Python3: # Definition for singly-linked list. # class ListNode: # def __init__(self, val=0, next=None): # self.val = val # self.next = next class Solution: def removeElements(self, head: ListNode, val: int) -&amp;gt; ListNode: # skip any initial of val while head and head.val == val: head = head.next if not head: return head # run through rest of linked list next_node = head while next_node and next_node.</description>
+    </item>
+    
+    <item>
+      <title>206. Reverse Linked List</title>
+      <link>http://miranpark.com/leetcode/posts/206-reverse-linked-list/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/206-reverse-linked-list/</guid>
+      <description>[Easy] &amp;ldquo;Reverse a singly linked list.&amp;quot;
+ Link to Leetcode
+Python3: class Solution: # # iterative # def reverseList(self, head: ListNode) -&amp;gt; ListNode: # prev = None # curr = head # while curr: # # save next node # next_node = curr.next # # swap with previous node # curr.next = prev # # shift current node back # prev = curr # curr = next_node # return prev # recursive def reverseList(self, head: ListNode) -&amp;gt; ListNode: if (head == None) or (head.</description>
+    </item>
+    
+    <item>
+      <title>226. Invert Binary Tree</title>
+      <link>http://miranpark.com/leetcode/posts/226-invert-binary-tree/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/226-invert-binary-tree/</guid>
+      <description>[Easy] &amp;ldquo;Invert a Binary Tree.&amp;quot;
+ Link to Leetcode
+Note: old solution, should review (TODO:)
+Python3: # Definition for a binary tree node. # class TreeNode: # def __init__(self, x): # self.val = x # self.left = None # self.right = None class Solution: def invertTree(self, root: TreeNode) -&amp;gt; TreeNode: resTree = root if not root: return root # if either side exists, swap if resTree.left or resTree.right: tempNode = root.</description>
+    </item>
+    
+    <item>
+      <title>232. Implement queue using stacks</title>
+      <link>http://miranpark.com/leetcode/posts/232-implement-queue-using-stacks/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/232-implement-queue-using-stacks/</guid>
+      <description>[Easy] &amp;ldquo;Implement a queue using stacks..&amp;quot;
+ Link to Leetcode
+Python3: class MyQueue: def __init__(self): &amp;#34;&amp;#34;&amp;#34; Initialize your data structure here. &amp;#34;&amp;#34;&amp;#34; self.stack_1 = [] self.stack_2 = [] def push(self, x: int) -&amp;gt; None: &amp;#34;&amp;#34;&amp;#34; Push element x to the back of queue. &amp;#34;&amp;#34;&amp;#34; self.stack_1.append(x) def pop(self) -&amp;gt; int: &amp;#34;&amp;#34;&amp;#34; Removes the element from in front of queue and returns that element. &amp;#34;&amp;#34;&amp;#34; for _ in range(len(self.stack_1)): stack_pop = self.stack_1.pop() self.</description>
+    </item>
+    
+    <item>
+      <title>234. Palindrome Linked List</title>
+      <link>http://miranpark.com/leetcode/posts/234-palindrome-linked-list/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/234-palindrome-linked-list/</guid>
+      <description>[Easy] &amp;ldquo;Given a singly linked list, determine if it is a palindrome.&amp;quot;
+ Link to Leetcode
+Python3: # Definition for singly-linked list. # class ListNode: # def __init__(self, val=0, next=None): # self.val = val # self.next = next class Solution: def isPalindrome(self, head: ListNode) -&amp;gt; bool: slow = head fast = head rev = None # capture reversed list until middle while fast and fast.next: fast = fast.next.next prev = rev rev = slow slow = slow.</description>
+    </item>
+    
+    <item>
+      <title>238. Product of Array Except Self</title>
+      <link>http://miranpark.com/leetcode/posts/238-product-of-array-except-self/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/238-product-of-array-except-self/</guid>
+      <description>[Medium] &amp;ldquo;Given an array nums of n integers where n &amp;gt; 1, return an array output such that output[i] is equal to the product of all the elements of nums except nums[i].&amp;quot;
+ Link to Leetcode
+Note: this one was a real struggle to come up with, but the answer itself is not complex.
+Python3: class Solution: def productExceptSelf(self, nums: List[int]) -&amp;gt; List[int]: length = len(nums) left_array = [1] * length right_array = [1] * length res = [1] * length for i in range(1, length): left_array[i] = nums[i - 1] * left_array[i - 1] for i in reversed(range(0, length - 1)): right_array[i] = nums[i + 1] * right_array[i + 1] for i in range(length): res[i] = left_array[i] * right_array[i] return res </description>
+    </item>
+    
+    <item>
+      <title>242. Valid Anagram</title>
+      <link>http://miranpark.com/leetcode/posts/242-valid-anagram/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/242-valid-anagram/</guid>
+      <description>[Medium] &amp;ldquo;Given two strings s and t , write a function to determine if t is an anagram of s.&amp;quot;
+ Link to Leetcode
+Note: old solution, should review (TODO:)
+Python3: import string class Solution: def isAnagram(self, s: str, t: str) -&amp;gt; bool: if len(s) != len(t): return False else: for letter in string.ascii_lowercase: if s.count(letter) != t.count(letter): return False return True Python3 (alternative solution #1 - lazy):
+class Solution: def isAnagram(self, s: str, t: str) -&amp;gt; bool: return sorted(s) == sorted(t) </description>
+    </item>
+    
+    <item>
+      <title>257. Binary Tree Paths</title>
+      <link>http://miranpark.com/leetcode/posts/257-binary-tree-paths/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/257-binary-tree-paths/</guid>
+      <description>[Easy] &amp;ldquo;Given a binary tree, return all root-to-leaf paths.&amp;quot;
+ Link to Leetcode
+Note: old solution, should review (TODO:)
+Python3: # Definition for a binary tree node. # class TreeNode: # def __init__(self, x): # self.val = x # self.left = None # self.right = None class Solution: def binaryTreePaths(self, root: TreeNode) -&amp;gt; List[str]: res = [] if not root: return [] def paths(node, accum=&amp;#34;&amp;#34;): accum += str(node.val) if node.left: paths(node.</description>
+    </item>
+    
+    <item>
+      <title>279. Perfect Squares</title>
+      <link>http://miranpark.com/leetcode/posts/279-perfect-squares/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/279-perfect-squares/</guid>
+      <description>[Easy] &amp;ldquo;Given a positive integer n, find the least number of perfect square numbers which sum to n..&amp;quot;
+ Link to Leetcode
+Python3: class Solution: def numSquares(self, n: int) -&amp;gt; int: if n &amp;lt; 2: return n # populate possibles to square root of number max_n = int(n ** 0.5) possible = [x ** 2 for x in range(1, max_n + 1)] # search by subtraction count = 0 to_check = {n} while to_check: count += 1 next_step = set() for x in to_check: for y in possible: if x == y: return count if x &amp;lt; y: break next_step.</description>
+    </item>
+    
+    <item>
+      <title>283. Move Zeroes</title>
+      <link>http://miranpark.com/leetcode/posts/283-move-zeroes/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/283-move-zeroes/</guid>
+      <description>[Easy] &amp;ldquo;Given an array nums, write a function to move all 0&amp;rsquo;s to the end of it while maintaining the relative order of the non-zero elements.&amp;quot;
+ Link to Leetcode
+Note: old solution, should review (TODO:)
+Python3: class Solution: def moveZeroes(self, nums: List[int]) -&amp;gt; None: &amp;#34;&amp;#34;&amp;#34; Do not return anything, modify nums in-place instead. &amp;#34;&amp;#34;&amp;#34; count_zeros = 0 i = 0 while i &amp;lt; len(nums): if nums[i] == 0: count_zeros += 1 del nums[i] else: i += 1 nums.</description>
+    </item>
+    
+    <item>
+      <title>300. Longest Increasing Subsequence</title>
+      <link>http://miranpark.com/leetcode/posts/300-longest-increasing-subsequence/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/300-longest-increasing-subsequence/</guid>
+      <description>[Medium] &amp;ldquo;Given an unsorted array of integers, find the length of longest increasing subsequence.&amp;quot;
+ Link to Leetcode
+Python3: class Solution: def lengthOfLIS(self, nums: List[int]) -&amp;gt; int: if not nums: return 0 res = [1] * len(nums) for i in range (1, len(nums)): for j in range(i): if nums[i] &amp;gt; nums[j]: res[i] = max(res[i], res[j] + 1) return max(res) </description>
+    </item>
+    
+    <item>
+      <title>303. Range Sum Query - Immutable</title>
+      <link>http://miranpark.com/leetcode/posts/303-range-sum-query-immutable/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/303-range-sum-query-immutable/</guid>
+      <description>[Easy] &amp;ldquo;Given an integer array nums, find the sum of the elements between indices i and j (i ≤ j), inclusive.&amp;quot;
+ Link to Leetcode
+Note: old solution, should review (TODO:)
+Python3: # Your NumArray object will be instantiated and called as such: # obj = NumArray(nums) # param_1 = obj.sumRange(i,j) class NumArray: def __init__(self, nums: List[int]): self.nums = nums def sumRange(self, i: int, j: int) -&amp;gt; int: return sum(self.nums[i:j + 1]) </description>
+    </item>
+    
+    <item>
+      <title>322. Coin Change</title>
+      <link>http://miranpark.com/leetcode/posts/322-coin-change/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/322-coin-change/</guid>
+      <description>[Medium] &amp;ldquo;You are given coins of different denominations and a total amount of money. Find the fewest number of coins that you need to make up that amount (else return -1; can use as many of each coin as needed).&amp;quot;
+ Link to Leetcode
+Python3: def coinChange(self, coins: List[int], amount: int) -&amp;gt; int: res = [0] + [float(&amp;#39;inf&amp;#39;)] * amount coins.sort() for partial in range(1, amount + 1): to_try = [float(&amp;#39;inf&amp;#39;)] for coin in coins: if (partial - coin) &amp;lt; 0: break else: to_try.</description>
+    </item>
+    
+    <item>
+      <title>349. Intersection of Two Arrays</title>
+      <link>http://miranpark.com/leetcode/posts/349-intersection-of-two-arrays/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/349-intersection-of-two-arrays/</guid>
+      <description>[Easy] &amp;ldquo;Given two arrays, write a function to compute their intersection.&amp;quot;
+ Link to Leetcode
+Note: old solution, but trivial in Python, not really worth reviewing as it&amp;rsquo;s pretty downvoted.
+Python3: class Solution: def intersection(self, nums1: List[int], nums2: List[int]) -&amp;gt; List[int]: nums1dict = dict(zip(nums1, nums1)) nums2dict = dict(zip(nums2, nums2)) res = [] for n1 in nums1dict: if n1 in nums2dict: res.append(n1) return(res) </description>
+    </item>
+    
+    <item>
+      <title>435. Non-overlapping Intervals</title>
+      <link>http://miranpark.com/leetcode/posts/435-non-overlapping-intervals/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/435-non-overlapping-intervals/</guid>
+      <description>[Medium] &amp;ldquo;Given a collection of integers that might contain duplicates, nums, return all possible subsets (the power set), withotu duplicate subsets.&amp;quot;
+ Link to Leetcode
+Python3: class Solution: def eraseOverlapIntervals(self, intervals: List[List[int]]) -&amp;gt; int: end = float(&amp;#39;-inf&amp;#39;) count = 0 # sort by end time sorted_intervals = sorted(intervals, key=lambda x: x[1]) for interval in sorted_intervals: # check if interval is not overlapping and shift window if interval[0] &amp;gt;= end: end = interval[1] else: count += 1 return count </description>
+    </item>
+    
+    <item>
+      <title>448. Find All Numbers Disappeared in an Array</title>
+      <link>http://miranpark.com/leetcode/posts/448-find-all-numbers-disappeared-in-an-array/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/448-find-all-numbers-disappeared-in-an-array/</guid>
+      <description>[Medium] &amp;ldquo;Given an array of integers, find all the elements of [1, n] inclusive that do not appear in this array (where n = size of array).&amp;quot;
+ Link to Leetcode
+Python3: class Solution: def findDisappearedNumbers(self, nums: List[int]) -&amp;gt; List[int]: res = list(range(1, len(nums) + 1)) for elem in nums: res[elem - 1] = 0 return [x for x in res if x != 0] </description>
+    </item>
+    
+    <item>
+      <title>509. Fibonacci Number</title>
+      <link>http://miranpark.com/leetcode/posts/509-fibonacci-number/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/509-fibonacci-number/</guid>
+      <description>[Easy] &amp;ldquo;Return the nth Fibonacci number.&amp;quot;
+ Link to Leetcode
+Python3: class Solution: def fib(self, N: int) -&amp;gt; int: x1 = 0 x2 = 1 if N == 0: return x1 elif N == 1: return x2 else: res = x1 while N &amp;gt; 1: res = x1 + x2 x1 = x2 x2 = res N -= 1 return res # def fib(self, N: int) -&amp;gt; int: # if N == 0: # return 0 # elif N == 1: # return 1 # else: # return self.</description>
+    </item>
+    
+    <item>
+      <title>572. Subtree of Another Tree</title>
+      <link>http://miranpark.com/leetcode/posts/572-subtree-of-another-tree/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/572-subtree-of-another-tree/</guid>
+      <description>[Easy] &amp;ldquo;Given two non-empty binary trees s and t, check whether tree t is a subtree of tree s.&amp;quot;
+ Link to Leetcode
+Python3: # Definition for a binary tree node. # class TreeNode: # def __init__(self, val=0, left=None, right=None): # self.val = val # self.left = left # self.right = right class Solution: def isSubtree(self, s: TreeNode, t: TreeNode) -&amp;gt; bool: if s: return self.isMatch(s, t) or self.isSubtree(s.left, t) or self.</description>
+    </item>
+    
+    <item>
+      <title>670. Maximum Swap</title>
+      <link>http://miranpark.com/leetcode/posts/670-maximum-swap/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/670-maximum-swap/</guid>
+      <description>[Medium] &amp;ldquo;Given a non-negative integer, return the maximum valued number you could get by swapping two digits once.&amp;quot;
+ Link to Leetcode
+Python3: class Solution: def maximumSwap(self, num: int) -&amp;gt; int: digits = list(map(int, str(num))) for i in range(len(digits)): if not digits[(i + 1):]: break else: max_digit = max(digits[(i + 1):]) if max_digit &amp;gt; digits[i]: # swap curr = digits[i] max_last_ind = max([j for (j, n) in enumerate(digits[(i + 1):]) if n == max_digit]) + i + 1 digits[i] = max_digit digits[max_last_ind] = curr return int(&amp;#34;&amp;#34;.</description>
+    </item>
+    
+    <item>
+      <title>700. Search in a Binary Search Tree</title>
+      <link>http://miranpark.com/leetcode/posts/700-search-in-a-binary-search-tree/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/700-search-in-a-binary-search-tree/</guid>
+      <description>[Easy] &amp;ldquo;Given the root node of a binary search tree (BST) and a value, find the subtree where the node&amp;rsquo;s value equals the given value.&amp;quot;
+ Link to Leetcode
+Python3: # Definition for a binary tree node. # class TreeNode: # def __init__(self, x): # self.val = x # self.left = None # self.right = None class Solution: def searchBST(self, root: TreeNode, val: int) -&amp;gt; TreeNode: if not root: return None elif root.</description>
+    </item>
+    
+    <item>
+      <title>704. Binary Search</title>
+      <link>http://miranpark.com/leetcode/posts/704-binary-search/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/704-binary-search/</guid>
+      <description>[Easy] &amp;ldquo;Given a sorted (in ascending order) integer array nums of n elements and a target value, write a function to search target in nums. If target exists, then return its index, otherwise return -1.&amp;quot;
+ Link to Leetcode
+Note: old solution, should review (TODO:)
+Python3: class Solution: def search(self, nums: List[int], target: int) -&amp;gt; int: def binary_search(range_left, range_right): mid = int((range_right - range_left) / 2) + range_left if ((range_right - range_left) == 1) and (nums[mid] !</description>
+    </item>
+    
+    <item>
+      <title>735. Asteroid Collision</title>
+      <link>http://miranpark.com/leetcode/posts/735-asteroid-collision/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/735-asteroid-collision/</guid>
+      <description>[Medium] &amp;ldquo;For each asteroid, the absolute value represents its size, and the sign represents its direction (positive meaning right, negative meaning left). Find out the state of the asteroids after all collisions. If two asteroids meet, the smaller one will explode. If both are the same size, both will explode.&amp;quot;
+ Link to Leetcode
+Note: old solution, should review (TODO:)
+Python3: class Solution: def asteroidCollision(self, asteroids: List[int]) -&amp;gt; List[int]: stack = [] # reduce any pair of positive then negative for asteroid in asteroids: while stack and stack[-1] &amp;gt; 0 and asteroid &amp;lt; 0: if abs(stack[-1]) &amp;gt; abs(asteroid): # destroy right asteroid break elif abs(stack[-1]) == abs(asteroid): # destroy left and right asteroid stack.</description>
+    </item>
+    
+    <item>
+      <title>953. Verifying an Alien Dictionary</title>
+      <link>http://miranpark.com/leetcode/posts/953-verifying-an-alien-dictionary/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/953-verifying-an-alien-dictionary/</guid>
+      <description>[Easy] &amp;ldquo;Given a sequence of words written in an alien language, and the order of the alphabet, return true if and only if the given words are sorted lexicographicaly in this alien language.&amp;quot;
+ Link to Leetcode
+Note: old solution, should review (TODO:)
+Python3: class Solution: def isAlienSorted(self, words: List[str], order: str) -&amp;gt; bool: ordering = {letter: i for i, letter in enumerate(order)} words = [[ordering[letter] for letter in word] for word in words] return all(word1 &amp;lt;= word2 for word1, word2 in zip(words, words[1:])) # less efficient solution  # def isAlienSorted(self, words: List[str], order: str) -&amp;gt; bool: # if not words: # return false # for i in range(1, len(words)): # # compare each pair of words # # if you encounter an out of order pair, return early # if not self.</description>
+    </item>
+    
+    <item>
+      <title>DDIA: Chapter 1</title>
+      <link>http://miranpark.com/leetcode/posts/ddia-ch-1/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/ddia-ch-1/</guid>
+      <description>Part I  There are fundamental ideas that apply to all data systems (single or distributed)  reliability, scalability, maintainability data models and query languages storage engines data encoding (serialization)    Chapter 1 Reliable, Scalable, and Maintainable Applications  many applications are data-intensive rather than compute-intensive data systems are used everywhere:  storing data (databases) saving the result of an expensive operation (caches) searching data (search indexes) sending messages to other processes asynchronously (stream processing) periodically process a large amount of data (batch processing)    Thinking About Data Systems  an application programming interface (API) usually implementation details from clients, but uses smaller, general-purpose components for a special-purpose data system reliability: the system should work correctly in case of fault or error scalability: dealing with growth in volume/load (e.</description>
+    </item>
+    
+    <item>
+      <title>DDIA: Chapter 2</title>
+      <link>http://miranpark.com/leetcode/posts/ddia-ch-2/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/ddia-ch-2/</guid>
+      <description>Data Models and Query Languages  Data models are important!  Relational Model Versus Document Model  Relational Model  e.g. SQL data is organized into relations (unordered tuples = rows) translation is needed between application objects and DB tables some support XML/JSON/etc. in cells, but, difficult to query   NoSQL  &amp;ldquo;Not Only SQL&amp;rdquo; - anything non-relational (e.g. document, graph) need for scale (large datasets, high write throughput), special query operations document models like JSON have better locality (one query vs.</description>
+    </item>
+    
+    <item>
+      <title>DDIA: Chapter 3</title>
+      <link>http://miranpark.com/leetcode/posts/ddia-ch-3/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/ddia-ch-3/</guid>
+      <description>Storage and Retrieval  Storage engines! log-structured vs. page-oriented  Data Structures That Power Your Database  simplest database ever =&amp;gt; just append to a file and get the last matching entry  costly to scan through a large number of records   an index is metadata which helps locate data, derived from primary data maintaining additional data incurs overhead on write  Hash Indexes  e.g. Bitcask for an append-based storage, can keep a hash map that maps a key to a byte offset compaction - throw away duplicate keys in a log (keep only most recent); compaction and merging (of separate segments) can be done in a background thread while serving R/W considerations:  file format: binary (encode length of a string) more efficient than CSV (parse) deleting records: append a deletion record (tombstone) - flag to discard crash recovery: have to read through files, can store snapshots of segment hash maps partially written records: checksums concurrency control: one writer thread, concurrent reads   benefits:  appending and segment merging are sequential writes - faster than random writes immutability = better concurrency and crash recovery merging avoids fragmentation issues   limitations:  hash table must fit in memory (disk is inefficient) range queries are inefficient (keys must be looked u p individually)    SSTables and LSM-Trees  SSTable: Sorted String Table - key-value pairs are sorted by key  merging is efficient - mergesort and take value from most recent segment because of sorting, can search for a key instead of keeping a key index (can keep a sparse index) can group and compress records before wwriting to disk keep keys in a sorted tree (memtable); write tree when needed; when a key is needed look at memtable then backwards through segments; merge and compact in bacgkround for crash recovery can store unsorted recent on disk slow for missing keys (traverse all data - can use Bloom filter) e.</description>
+    </item>
+    
+    <item>
+      <title>DDIA: Chapter 4</title>
+      <link>http://miranpark.com/leetcode/posts/ddia-ch-4/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/ddia-ch-4/</guid>
+      <description>Encoding and Evolution  How can we change schemas in an application? rolling upgrade (staged rollout): gradually deploying and checking =&amp;gt; can be done server-side, avoids downtime client-side requires user action backward compatibility: newwer code can read data written by older code forward compatibility: older code can read data written byn ewere code  Formats for encoding Data  in memory, data is kept in data structures optimized for efficient access/manipulation by the CPU on disk or over network, data is encoded encoding (serialization, marshalling): in-memory =&amp;gt; byte decoding (parsing, deserialization, unmarshalling): byte =&amp;gt; in-memory  Language-Specific Formats  languages often have built-in encoding support  often language-specific decoding needs to be able to instantiate arbitrary classes, a security risk versioning, compatibility, efficiency are often not priorities    JSON, XML, and Binary Variantes  textual, somewhat human readable ambiguity around encoding numbers (e.</description>
+    </item>
+    
+    <item>
+      <title>DDIA: Chapter 5</title>
+      <link>http://miranpark.com/leetcode/posts/ddia-ch-5/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/ddia-ch-5/</guid>
+      <description>Part II Interlude Distributed Data  scalability: spread data volume and/or read/write load to more than a single machine fault tolerance/high availability: multiple machines provide redundancy latency: servers at various locations for geographically distributed access  Scaling to Higher Load  vertical scaling (scaling up): buy a more powerful machine shared-memory architecture: fast interconnect allows any CPU to access any part of memory/disk  cons: cost grows faster than linearly; limited fault tolerance   shared-disk architecture: independent CPUs/RAM but data is shared between machines via fast network  cons: contention and overhead of locking limit scalability   shared-nothing architecture (horizontal scaling, scaling out): each machine is an independent node , coordination between nodes is done using software/conventional network, no special hardware required  replication: a copy of the same data is on several nodes - provides redundancy, can increase performance partitioning (sharding): splitting data across nodes    Chapter 5 Replication  replication: keeping a copy of the same data on multiple machines  to keep data geographically close to increase availability in case of failure to scale out serving read-based requests    Leaders and Followers  replica: each node that stores a copy of the databse leader-based replication(active/passive, master-slave replication):  most common one replica is designated the leader (master,primary): clients must send write requests to the leader which writes locally other replicas are followers (read replicas, slaves, secondaries): data changes are sent from leader as part of a replication log (change stream) and u pdates built-in feature of many DBs (PostgreSQL, MySQL, MongoDB, etc.</description>
+    </item>
+    
+    <item>
+      <title>DDIA: Chapter 6</title>
+      <link>http://miranpark.com/leetcode/posts/ddia-ch-6/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/ddia-ch-6/</guid>
+      <description>Partitioning  For very large datasets or very high query throughput, replication is not enough partitions (sharding, region, tablet, vnode, vBucket): a piece of data belongs to exactly one partition (most of the time); each partition acts as a small database partitions serve the purpose of scalability query throughput can be scaled by adding more nodes complex queries can be parallelized across nodes  Partitioning and Replication  partitioning is usually combined with replication (scalability + fault tolerance) a node may store more than one partition  Partitioning of Key-Value Data  should spread data and query load as evenly across nodes as possible skewed: some partitions have more data or queries hot spot: a partition with disproportionately high load distributing randomly ensures evenness, but makes readsh ard  Partitioning by Key Range  key range partitioning: a partition owns all keys from a min to max; can sort on keys assign a continuous range of keys to each partition queries can be routed to appropriate ranges ranges of keys may not be even (uneven data) boundaries can be chosen manually or automatically within a partition, can keep keys in osrted order cons:  access patterns can lead to hot spots, e.</description>
+    </item>
+    
+    <item>
+      <title>Python3 Local Setup</title>
+      <link>http://miranpark.com/leetcode/posts/python3-local-setup/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://miranpark.com/leetcode/posts/python3-local-setup/</guid>
+      <description>Setup for tests and debugging for Leetcode&amp;rsquo;s Solution class.
+from typing import List import unittest import pdb class Solution: def myFunction(self, input_list: List[int]) -&amp;gt; bool: # pdb.set_trace() if len(input_list) &amp;gt; 0: return True else: return False class TestExample(unittest.TestCase): def setUp(self): self.solution = Solution() def test_searchRange(self): self.assertEqual(self.solution.myFunction([2, 2]), True) self.assertTrue(self.solution.myFunction([1, 2, 3])) self.assertFalse(self.solution.myFunction([])) if __name__ == &amp;#39;__main__&amp;#39;: unittest.main() </description>
+    </item>
+    
+  </channel>
+</rss>
