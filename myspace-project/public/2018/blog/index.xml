@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Functional Feline Friends</title>
+    <link>/2018/blog/</link>
+    <description>Recent content on Functional Feline Friends</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 05 Apr 2018 07:56:12 -0700</lastBuildDate>
+    
+	<atom:link href="/2018/blog/index.xml" rel="self" type="application/rss+xml" />
+    
+    
+    <item>
+      <title>Laziness Is a Virtue</title>
+      <link>/2018/blog/posts/laziness-is-a-virtue/</link>
+      <pubDate>Thu, 05 Apr 2018 07:56:12 -0700</pubDate>
+      
+      <guid>/2018/blog/posts/laziness-is-a-virtue/</guid>
+      <description>Laziness is usually frowned upon, but lazy evaluation can be super useful in functional programming! Exhibit A: Lazy Cat!
+How does Lazy Cat deal with a monumental to-do list without getting stressed out?! Well, it turns out here that Lazy Cat has a secret...
+Lazy Cat is very &amp;ldquo;efficient&amp;rdquo; - Lazy Cat takes a good hard look at what&amp;rsquo;s needed in the here and now, and performs exactly what&amp;rsquo;s needed at the moment.</description>
+    </item>
+    
+    <item>
+      <title>Currying With Chef Cat</title>
+      <link>/2018/blog/posts/currying-with-chef-cat/</link>
+      <pubDate>Thu, 29 Mar 2018 08:20:35 -0700</pubDate>
+      
+      <guid>/2018/blog/posts/currying-with-chef-cat/</guid>
+      <description>One of the first exercises in the book I&amp;rsquo;m learning functional programming from is currying: &amp;ldquo;taking a function of two arguments and converting it into a function of one argument that partially applies that function&amp;rdquo;. As someone new to functional programming, I was a bit confused as to how or why I&amp;rsquo;d ever want to do this - why not just write another function? Well, hopefully Chef Cat can help us with an example!</description>
+    </item>
+    
+    <item>
+      <title>Magmas, Semigroups, and Monoids - Oh My!</title>
+      <link>/2018/blog/posts/magmas-semigroups-and-monoids-oh-my/</link>
+      <pubDate>Thu, 22 Mar 2018 12:26:23 -0700</pubDate>
+      
+      <guid>/2018/blog/posts/magmas-semigroups-and-monoids-oh-my/</guid>
+      <description>Functional programming can be a bit jargony for anyone, even to those with experience programming.
+A lot of the constructs used in functional programming that give us nice operational patterns and help ensure things like type-safety are based on a field of math called category theory. Category theory lets us abstract objects and the relationships between them (hint : it doesn&amp;rsquo;t have to be numbers)! Having clearly defined objects and relationships often helps us communicate we want to do in a more structured way (both to the computer and to others), while leading to some useful properties (more on that later!</description>
+    </item>
+    
+  </channel>
+</rss>
